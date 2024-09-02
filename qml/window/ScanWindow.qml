@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import ".."
 import QtQuick.Layouts
+import QtQuick.Dialogs
 
 ApplicationWindow{
     id: root
@@ -12,6 +13,7 @@ ApplicationWindow{
     // visible: true
 
     property string imagePath: "../../resources/"
+
     Rectangle{
         anchors.fill: parent
         color: "#f2f2f0"
@@ -20,6 +22,25 @@ ApplicationWindow{
         x: 10; y: 5
         spacing: 10
         height: 35
+        
+        MyButton{ icon__: "up_icon"; text_: "上页"}
+        MyButton{ icon__: "down_icon"; text_: "下页"}
+
+        NativeText{text: "扫描未开始"; color: "#b5792b"}
+        NativeText{text: "图片显示： 扫描"; color: "#b5792b"}
+
+        TabBar{
+            id: view_tabBar
+            MyButton{ icon__: "single_view_icon"; text_: "单视图"}
+            MyButton{ icon__: "double_view_icon"; text_: "双视图"}
+        }
+        MyButton{ icon__: "manual_icon"; text_: "手动处理"}
+
+        
+        MyButton{ icon__: "full_screen_icon"; text_: "适配"}
+        MyButton{ icon__: "center_in_icon"; text_: "居中"}
+
+        Space{width: root.width - 800}
         Repeater{
             id: settings_repeater
             model: settings_model
@@ -31,20 +52,6 @@ ApplicationWindow{
             ListElement{icon: "process_icon"; content: "处理"}
             ListElement{icon: "more_icon"; content: "更多"}
         }
-        NativeText{text: "扫描未开始"; color: "#b5792b"}
-        NativeText{text: "图片显示： 扫描"; color: "#b5792b"}
-
-        TabBar{
-            id: view_tabBar
-            MyButton{ icon__: "single_view_icon"; text_: "单视图"}
-            MyButton{ icon__: "double_view_icon"; text_: "双视图"}
-        }
-        MyButton{ icon__: "manual_icon"; text_: "手动处理"}
-
-        MyButton{ icon__: "up_icon"; text_: "上页"}
-        MyButton{ icon__: "down_icon"; text_: "下页"}
-        MyButton{ icon__: "full_screen_icon"; text_: "适配"}
-        MyButton{ icon__: "center_in_icon"; text_: "居中"}
     }
     // menu line
     Rectangle{
@@ -59,16 +66,17 @@ ApplicationWindow{
         spacing: 2
         // FILE COLUM 1
         Column{
-            id: col3
+            id: col1
             width: 240
             spacing: 10
+            //folder radio buttons
             Row{
                 spacing: 15
-                MyRadioButton{content: "扫描目录"; checked: true}
-                MyRadioButton{content: "处理目录"}
+                MyRadioButton{content: "扫描目录";  checked: true}
+                MyRadioButton{content: "处理目录"; id: button2}
             }
             MyTextInput{
-                text_: ""
+                text_: directory_listView.model.get(button2.checked).file_path // GRAND !!!
                 width: parent.width - 20; height: 20
                 anchors.horizontalCenter: parent.horizontalCenter
             }
@@ -94,7 +102,7 @@ ApplicationWindow{
         //VIEW LAYOUT 2 
         Rectangle{
             id: rect2
-            width: root.width - col3Layout.width - col3.width; height: root.width - 100
+            width: root.width - col3Layout.width - col1.width; height: root.width - 100
             color: "transparent"
             clip: true
             Image{
@@ -114,25 +122,36 @@ ApplicationWindow{
             y: 15
             // basic settings
             Column{
-                id: col1
+                id: col3
                 // width: 280; y: 15
                 spacing: 10
                 // directory 
                 ContentRect{
                     title: "目录"
                     width: parent.width - 10; height: 60
-                    Column{
-                        x: 5; y: 10
-                        Repeater{
-                            id: directory_repeater
-                            model: ["扫描","处理"]
-                            Row{
-                                spacing: 5
-                                NativeText{text: modelData; renderType: Text.NativeRendering}
-                                MyTextInput{width: 200; height: 16}
-                                Button{
-                                    width: 30; height: 25
-                                    Icon{id: file_button_icon; icon_: "file_icon.png"; anchors.verticalCenter: parent.verticalCenter; x: 5; imagePath: root.imagePath; width: 20}
+                    ListView{
+                        id: directory_listView
+                        anchors.fill: parent
+                        anchors.leftMargin: 5; anchors.topMargin: 10
+                        model: ListModel{
+                            ListElement{name: "扫描"; file_path: ""}
+                            ListElement{name: "处理"; file_path: ""}
+                        }
+                        delegate: Row{
+                            spacing: 5
+                            NativeText{text: model.name}
+                            MyTextInput{id: file_path_textInput; width: 200; height: 16; text_: model.file_path}
+                            Button{
+                                width: 30; height: 25
+                                Icon{id: file_button_icon; icon_: "file_icon.png"; anchors.verticalCenter: parent.verticalCenter; x: 5; imagePath: root.imagePath; width: 20}
+                                onClicked: folderDialog.open()
+                            }
+                            FolderDialog{
+                                id: folderDialog
+                                title: "select a folder"
+                                onAccepted: {
+                                    file_path_textInput.text_ = String(selectedFolder).substring(8)
+                                    model.file_path = String(selectedFolder).substring(8)
                                 }
                             }
                         }
@@ -234,7 +253,7 @@ ApplicationWindow{
                         }
                         Row{
                             NativeText{text: "完整示例"}
-                            MyTextInput{text_: "D:\\下载\\TrialVersion\\TrialVersion\\Process\\000001.jpg"; width: 200; height: 50}
+                            MyTextInput{text_: "D:\\下载\\TrialVersion\\TrialVersion\\Process\\000001.jpg"; width: 200; height: 50; wrap_mode: TextInput.WrapAnywhere}
                         }
                     }
                 }

@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import ".."
-// import QtQuick.Controls.Universal
+import QtQuick.Dialogs
 
 ApplicationWindow{
     id: root
@@ -114,11 +114,17 @@ ApplicationWindow{
                         spacing: 15
                         visible: index === 0 || (index === 1 && new_button.checked)
                         Text{text: modelData + ": "; width: 80; renderType: Text.NativeRendering}
-                        MyTextInput{}
+                        MyTextInput{id: file_path_textInput}
                         Button{
                             width: 60; height: 30
                             Icon{id: file_button_icon; icon_: "file_icon.png"; anchors.verticalCenter: parent.verticalCenter; x: 5; imagePath: root.imagePath}
                             Text{anchors.left: file_button_icon.right; text: "打开"; anchors.verticalCenter: parent.verticalCenter}
+                            onClicked: folderDialog.open()
+                        }
+                        FolderDialog{
+                            id: folderDialog
+                            title: "select a folder"
+                            onAccepted: file_path_textInput.text_ = String(selectedFolder).substring(8)
                         }
                     }
                 }

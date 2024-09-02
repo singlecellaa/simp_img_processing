@@ -6,20 +6,16 @@ Rectangle{
     id: root
     width: 400
     height: 25
+    clip: true
     property string text_: ""
+    property var wrap_mode: TextInput.NoWrap
     color: "transparent"
     border.width: 0.5; border.color: "white"
     TextInput{
         id: textInput 
         anchors.fill: parent
-        anchors.margins: 0
-        NativeText{
-            x: 3
-            text: text_
-            font.pointSize: 8
-            width: root.width - 10
-            wrapMode: Text.Wrap
-        }
+        text: text_
+        wrapMode: wrap_mode
     }
     Rectangle{
         anchors.bottom: parent.bottom
