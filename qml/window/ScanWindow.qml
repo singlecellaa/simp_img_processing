@@ -3,7 +3,7 @@ import QtQuick.Controls
 import ".."
 import QtQuick.Layouts
 import QtQuick.Dialogs
-import Qt.labs.folderlistmodel
+// import Qt.labs.folderlistmodel
 
 ApplicationWindow{
     id: root
@@ -94,116 +94,23 @@ ApplicationWindow{
                 anchors.horizontalCenter: parent.horizontalCenter; anchors.horizontalCenterOffset: -2
                 border{width: 1; color: "grey"} 
 
-                FolderListModel {
-                    id: folderModel
-                    folder: "./" 
-                    showDirs: true
-                    showFiles: true
-                    nameFilters: ["*"]
-                }
-
                 TreeView {
                     id: treeView
                     width: parent.width + 20; height: parent.height
                     x: 10; y: 10
-                    model: folderModel
+                    contentWidth: width; contentHeight: 20
+                    // model: fileSystemModel
                     property int currentIndex: -1
-
-                    // delegate: Item {
-                    //     implicitWidth: padding + label.x + label.implicitWidth + padding
-                    //     implicitHeight: label.implicitHeight * 1.5
-
-                    //     readonly property real indentation: 20
-                    //     readonly property real padding: 5
-
-                    //     // Assigned to by TreeView:
-                    //     required property TreeView treeView
-                    //     required property bool isTreeNode
-                    //     required property bool expanded
-                    //     required property int hasChildren
-                    //     required property int depth
-                    //     required property int row
-                    //     required property int column
-                    //     required property bool current
-
-                    //     // Rotate indicator when expanded by the user
-                    //     // (requires TreeView to have a selectionModel)
-                    //     property Animation indicatorAnimation: NumberAnimation {
-                    //         target: indicator
-                    //         property: "rotation"
-                    //         from: expanded ? 0 : 90
-                    //         to: expanded ? 90 : 0
-                    //         duration: 100
-                    //         easing.type: Easing.OutQuart
-                    //     }
-                    //     TableView.onPooled: indicatorAnimation.complete()
-                    //     TableView.onReused: if (current) indicatorAnimation.start()
-                    //     onExpandedChanged: indicator.rotation = expanded ? 90 : 0
-
-                    //     Rectangle {
-                    //         id: background
-                    //         anchors.fill: parent
-                    //         color: row === treeView.currentRow ? palette.highlight : "black"
-                    //         opacity: (treeView.alternatingRows && row % 2 !== 0) ? 0.3 : 0.1
-                    //     }
-
-                    //     Label {
-                    //         id: indicator
-                    //         x: padding + (depth * indentation)
-                    //         anchors.verticalCenter: parent.verticalCenter
-                    //         visible: isTreeNode && hasChildren
-                    //         text: "▶"
-
-                    //         TapHandler {
-                    //             onSingleTapped: {
-                    //                 let index = treeView.index(row, column)
-                    //                 treeView.selectionModel.setCurrentIndex(index, ItemSelectionModel.NoUpdate)
-                    //                 treeView.toggleExpanded(row)
-                    //             }
-                    //         }
-                    //     }
-
-                    //     Label {
-                    //         id: label
-                    //         x: padding + (isTreeNode ? (depth + 1) * indentation : 0)
-                    //         anchors.verticalCenter: parent.verticalCenter
-                    //         width: parent.width - padding - x
-                    //         clip: true
-                    //         text: model.fileName
-                    //     }
-                    // }
-
-                    // delegate: Item {
-                    //     width: treeView.width + 20
-                    //     height: 20
-
-                    //     Rectangle {
-                    //         anchors.fill: parent
-                    //         color: mouseArea.pressed ? "lightblue" : "lightGreen"
-
-                    //         Text {
-                    //             text: model.fileName
-                    //             anchors.verticalCenter: parent.verticalCenter
-                    //             horizontalAlignment: Text.AlignLeft
-                    //             padding: 10
-                    //         }
-                    //         MouseArea{
-                    //             id: mouseArea
-                    //             anchors.fill: parent
-                    //             // onClicked: treeView.currentIndex = index
-                    //         }
-                    //     }
-                    // }
 
                     delegate: Row{
                         width: treeView.width; height: 30
                         spacing: 5
                         Rectangle{
                             width: 8; height: width; radius: 2; y: 4
-                            color: "transparent"
-                            border{width: 1; color: model.fileIsDir ? "grey" : "transparent"}
+                            color: "lightBlue"
+                            border{width: 1; color: model.isDir ? "grey" : "transparent"}
                             Icon{
-                                visible: model.fileIsDir
+                                visible: model.isDir
                                 icon_: treeView.isExpanded(model) ? "minus_icon.png" : "plus_icon.png"
                                 imagePath: root.imagePath
                                 anchors.centerIn: parent
@@ -212,7 +119,6 @@ ApplicationWindow{
                             MouseArea{
                                 anchors.fill: parent; 
                                 onClicked: {
-                                    // treeView.isExpanded(model) ? treeView.collapse(model) : treeView.expand(model)
                                     treeView.toggleExpanded(model)
                                     console.log(treeView.isExpanded(model) ? "collapse" : "expand")
                                 }
@@ -222,7 +128,7 @@ ApplicationWindow{
                             width: 50; height: filename_text.height
                             Row{
                                 spacing: 10
-                                Icon{icon_: model.fileIsDir ? "file_icon.png" : "image_icon.png"; imagePath: root.imagePath; width: 15}
+                                // Icon{icon_: model.isDir ? "file_icon.png" : "image_icon.png"; imagePath: root.imagePath; width: 15}
                                 Rectangle{
                                     width: filename_text.width; height: filename_text.height
                                     NativeText{id: filename_text; text: model.fileName; color: treeView.currentIndex === index ? "white" : "black"}
@@ -231,6 +137,17 @@ ApplicationWindow{
                             }
                             MouseArea{anchors.fill: parent; onClicked: treeView.currentIndex = index}
                         }
+                        Component.onCompleted: {
+                            console.log("filePath: " + model.filePath)
+                            console.log("fileName: " + model.fileName)
+                            console.log("rootPath: " + model.rootPath)
+                            console.log("rootDirectory: " + model.rootDirectory)
+                        }
+                    }
+                    Component.onCompleted: {
+                        console.log("width: " + width + " height: " + height)
+                        console.log("contentWidth: " + contentWidth + " contentHeight: " + contentHeight)
+                        console.log("columns: " + columns)
                     }
                 }
             }
