@@ -68,6 +68,7 @@ ApplicationWindow{
                 }
                 ListModel{
                     id: func_model
+                    ListElement{icon: "pdf2jpg_icon.png";   content: "pdf转jpg"}
                     ListElement{icon: "diagnosis_icon.png"; content: "测试"}
                     ListElement{icon: "file_icon.png";      content: "求两个文件夹的差"}
                     ListElement{icon: "seal_icon.png";      content: "加归档印章"}

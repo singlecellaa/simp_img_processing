@@ -99,7 +99,7 @@ ApplicationWindow{
                     width: parent.width + 20; height: parent.height
                     x: 10; y: 10
                     contentWidth: width; contentHeight: 20
-                    // model: fileSystemModel
+                    model: fileSystemModel
                     property int currentIndex: -1
 
                     delegate: Row{
@@ -128,7 +128,7 @@ ApplicationWindow{
                             width: 50; height: filename_text.height
                             Row{
                                 spacing: 10
-                                // Icon{icon_: model.isDir ? "file_icon.png" : "image_icon.png"; imagePath: root.imagePath; width: 15}
+                                Icon{icon_: model.isDir ? "file_icon.png" : "image_icon.png"; imagePath: root.imagePath; width: 15}
                                 Rectangle{
                                     width: filename_text.width; height: filename_text.height
                                     NativeText{id: filename_text; text: model.fileName; color: treeView.currentIndex === index ? "white" : "black"}
@@ -138,16 +138,15 @@ ApplicationWindow{
                             MouseArea{anchors.fill: parent; onClicked: treeView.currentIndex = index}
                         }
                         Component.onCompleted: {
-                            console.log("filePath: " + model.filePath)
-                            console.log("fileName: " + model.fileName)
-                            console.log("rootPath: " + model.rootPath)
-                            console.log("rootDirectory: " + model.rootDirectory)
+                            
+                            console.log("model: ", model)
+                            console.log("index: ", index)
+                            console.log("model[index]: ", model[index])
+                            console.log("model.isDir: ", model.idDir)
                         }
                     }
                     Component.onCompleted: {
-                        console.log("width: " + width + " height: " + height)
-                        console.log("contentWidth: " + contentWidth + " contentHeight: " + contentHeight)
-                        console.log("columns: " + columns)
+                        console.log("model: ", JSON.stringify(fileSystemModel))
                     }
                 }
             }

@@ -4,30 +4,23 @@ import sys
 from pathlib import Path
 
 
-from PySide6.QtWidgets import QFileSystemModel, QSplitter, QTreeView,QWidget
+from PySide6.QtWidgets import QFileSystemModel
 from PySide6.QtCore import QDir
 
 from pprint import pprint
 
-
+from FileSystemModel import print_model_structure
 
 if __name__ == "__main__":
     app = QGuiApplication(sys.argv)
     
-    model = QFileSystemModel()
-    model.setRootPath(QDir.currentPath())
-    splitter = QSplitter()
-    tree = QTreeView(splitter)
-    tree.setModel(model)
-    tree.setRootIndex()
-    
-    container = QWidget.createWindowContainer(splitter)
+    fileSystemModel = QFileSystemModel()
+    fileSystemModel.setRootPath(QDir.currentPath())
+    print_model_structure(fileSystemModel)
     
     engine = QQmlApplicationEngine()
     
-    engine.rootContext().setContextProperty("fileSystemModel",model)
-    engine.rootContext().setContextProperty(model.index(QDir.currentPath()))
-    
+    engine.rootContext().setContextProperty("fileSystemModel",fileSystemModel)
     
     engine.load(Path(__file__).parent / "qml/window/Main.qml")
     
