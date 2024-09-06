@@ -7,12 +7,13 @@ import QtQuick.Dialogs
 ApplicationWindow{
     id: root
     title: "扫描"
-    width: 1550; height: 680
+    width: 1200; height: 680
     minimumWidth: width; minimumHeight: height
     // maximumWidth: width; maximumHeight: height
     // visible: true
 
     property string imagePath: "../../resources/"
+    signal send()
 
     Rectangle{
         anchors.fill: parent
@@ -340,37 +341,37 @@ ApplicationWindow{
                 NativeText{text: "执行顺序从上至下"; x: 15}
 
                 HorizontalLine{padding: 20}
-                SettingsRow{text__: "去底色"; x: 15}
+                SettingsRow{text__: "去底色"; x: 15; onSend: root.send()}
                 HorizontalLine{padding: 20}
 
                 Repeater{
                     model: ["去黑底","去黑边","去装订孔","去污点"]
-                    SettingsRow{text__: modelData; x: 15}
+                    SettingsRow{text__: modelData; x: 15; onSend: root.send()}
                 }
 
                 HorizontalLine{padding: 20}
-                SettingsRow{text__: "倾斜校正"; x: 15}
+                SettingsRow{text__: "倾斜校正"; x: 15; onSend: root.send()}
                 HorizontalLine{padding: 20}
 
                 Repeater{
                     model: ["居中","根据彩色背景切四个边","白色背景边"]
-                    SettingsRow{text__: modelData; x: 15}
+                    SettingsRow{text__: modelData; x: 15; onSend: root.send()}
                 }
 
                 HorizontalLine{padding: 20}
-                SettingsRow{text__: "自动对比度"; x: 15}
+                SettingsRow{text__: "自动对比度"; x: 15; onSend: root.send()}
                 HorizontalLine{padding: 20}
 
                 Repeater{
                     model: ["去除红色印章（白纸黑字）","加强红色印章（白纸黑字）"]
-                    SettingsRow{text__: modelData; x: 15}
+                    SettingsRow{text__: modelData; x: 15; onSend: root.send()}
                 }
 
                 HorizontalLine{padding: 20}
 
                 Repeater{
                     model: ["删除空白页","修改背景色","按文字方向旋正(90,180,270度)","固定输出尺寸"]
-                    SettingsRow{text__: modelData; x: 15}
+                    SettingsRow{text__: modelData; x: 15; onSend: root.send()}
                 }
             }
             // more settings

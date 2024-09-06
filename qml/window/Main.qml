@@ -163,6 +163,7 @@ ApplicationWindow{
                     text: "<a href='#'>批量处理设置 (去底色、校正、去黑边、装订孔、居中、切边、印章......)<a/>"
                     renderType: Text.NativeRendering
                     textFormat: Text.RichText
+                    MouseArea{anchors.fill: parent; onClicked: settingsWindow.visible = true; cursorShape: Qt.PointingHandCursor}
                 }
             }
         }
@@ -185,5 +186,6 @@ ApplicationWindow{
         }
     }
 
-    ScanWindow{id: scanWindow}
+    ScanWindow{id: scanWindow; onSend: settingsWindow.visible = true}
+    SettingsWindow{id: settingsWindow}
 }

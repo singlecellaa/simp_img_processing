@@ -12,10 +12,8 @@ from FileSystemModel import FileSystemModel
 if __name__ == "__main__":
     app = QApplication(sys.argv)
     
-    # fileSystemModel = QFileSystemModel()
     fileSystemModel = FileSystemModel()
-    # fileSystemModel.setRootPath(QDir.currentPath())
-    fileSystemModel.print_model_structure()
+    # fileSystemModel.print_model_structure()
     
     engine = QQmlApplicationEngine()
     
