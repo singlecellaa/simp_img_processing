@@ -7,7 +7,7 @@ from PySide6.QtCore import QDir
 
 from pprint import pprint
 
-from FileSystemModel import print_model_structure, FileSystemModel
+from FileSystemModel import FileSystemModel
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
@@ -15,7 +15,7 @@ if __name__ == "__main__":
     # fileSystemModel = QFileSystemModel()
     fileSystemModel = FileSystemModel()
     # fileSystemModel.setRootPath(QDir.currentPath())
-    print_model_structure(fileSystemModel)
+    fileSystemModel.print_model_structure()
     
     engine = QQmlApplicationEngine()
     

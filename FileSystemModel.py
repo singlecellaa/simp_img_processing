@@ -6,9 +6,10 @@ class FileSystemModel(QFileSystemModel):
     def __init__(self,parent=None):
         super().__init__(parent)
         self.root_index = self.setRootPath(QDir.currentPath())
-        # self.root_index = self.index(QDir.currentPath())
-        print(self.filePath(self.root_index))
-        # self.root_index = self.index("E:/qt_project/pyside/image_processor")
+        self.setFilter(QDir.AllEntries | QDir.NoDotAndDotDot)
+        self.setNameFilters(["*.png","*.jpg","*.jpeg","*.bmp","*.gif"])
+        # self.setNameFilterDisables(False) 
+        
     def roleNames(self):
         roles = {
             Qt.UserRole + 1: b"fileName",
@@ -45,24 +46,23 @@ class FileSystemModel(QFileSystemModel):
             index = index.parent()
             depth += 1
         return depth - 1
+    # def filterAcceptsRow(self,row,parent):
+    #     index = self.index(row, 0, parent)
+    #     if self.isDir(index):
+    #         return True
+    #     return super().filterAcceptsRow(row,parent)
     @Slot()
     def getRootPath(self):
-        # return self.filePath(self.root_index)
-        return "getRootPath return"
+        return self.filePath(self.root_index)
     
-def print_model_structure(model, parent=QModelIndex(),indent=0):
-    row_count = model.rowCount(parent)
-    col_count = model.columnCount(parent)
-    
-    for row in range(row_count):
-        index = model.index(row,0,parent)
-        data = [model.data(model.index(row,col,parent),role=Qt.DisplayRole) for col in range(col_count)]
-        print(" " * indent + str(data))
-        
-        file_name     = model.data(index,role=Qt.DisplayRole)
-        file_size     = model.data(model.index(row,1,parent),role=Qt.DisplayRole)
-        file_type     = model.data(model.index(row,2,parent),role=Qt.DisplayRole)
-        last_modified = model.data(model.index(row,3,parent),role=Qt.DisplayRole)
-        
-        if model.hasChildren(index):
-            print_model_structure(model,index,indent+4)
+    def print_model_structure(self, parent=QModelIndex(),indent=0):
+        row_count = self.rowCount(parent)
+        col_count = self.columnCount(parent)
+        for row in range(row_count):
+            index = self.index(row,0,parent)
+            print("current index: ", index)
+            data = [self.data(self.index(row,col,parent),role=Qt.DisplayRole) for col in range(col_count)]
+            print(" " * indent + str(data))
+            
+            if self.hasChildren(index):
+                self.print_model_structure(index,indent+4)

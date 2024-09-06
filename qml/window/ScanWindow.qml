@@ -92,7 +92,7 @@ ApplicationWindow{
                 width: parent.width - 22; height: root.height - 150
                 anchors.horizontalCenter: parent.horizontalCenter; anchors.horizontalCenterOffset: -2
                 border{width: 1; color: "grey"} 
-
+                clip: true
                 TreeView {
                     id: treeView
                     width: parent.width + 20; height: parent.height
@@ -102,7 +102,7 @@ ApplicationWindow{
                     property int currentIndex: -1
 
                     delegate: Row{
-                        visible: model.column == 0
+                        visible: model.column == 0 
                         width: treeView.width; height: 30
                         spacing: 5
                         Space{width: 10 * model.depth}
@@ -136,14 +136,14 @@ ApplicationWindow{
                                     color: treeView.currentIndex === index ? "#3882f2" : "white"
                                 }
                             }
-                            MouseArea{anchors.fill: parent; onClicked: treeView.currentIndex = index}
+                            MouseArea{
+                                anchors.fill: parent; 
+                                onClicked: {
+                                    treeView.currentIndex = index
+                                    display_img.source = imagePath + model.fileName
+                                }
+                            }
                         }
-                        Component.onCompleted: {
-                            console.log(model.rootPath)
-                        }
-                    }
-                    Component.onCompleted: {
-                        console.log(fileSystemModel.getRootPath())
                     }
                 }
                 
@@ -163,7 +163,14 @@ ApplicationWindow{
             Image{
                 id: bgdImg
                 source: imagePath + "background.png"
+                Image{
+                    id: display_img
+                    anchors.centerIn: parent
+                    anchors.verticalCenterOffset: - 80; anchors.horizontalCenterOffset: - 100
+                    source: ""
+                }
             }
+            
         }
         Rectangle{
             width: 0.5; height: bgdImg.height
