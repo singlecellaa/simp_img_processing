@@ -7,10 +7,13 @@ Slider{
     from: 0; to: 100
     value: 50
     width: 150; height: 20
+    property real hori_scale_: 0.9
+    property int handle_width_: 8
+    property int handle_height_: 15
     background: Rectangle{anchors.fill: parent; color: "transparent"}
     handle: Rectangle {
-        implicitWidth: 8; implicitHeight: 15
-        x: root.value
+        implicitWidth: handle_width_; implicitHeight: handle_height_
+        x: (root.width - implicitWidth) * root.position * hori_scale_
         color: root.pressed ? "grey" : "#066ed6"
     }
     contentItem: Rectangle {
@@ -18,7 +21,7 @@ Slider{
         color: "transparent"
         Rectangle {
             anchors.verticalCenter: parent.verticalCenter
-            width: 100; height: 5
+            width: root.width * hori_scale_; height: 5
             color: Qt.lighter("lightGrey",1.1)
             border{color: "lightGrey"; width: 1}
         }

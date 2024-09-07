@@ -73,8 +73,8 @@ ApplicationWindow{
             //folder radio buttons
             Row{
                 spacing: 15
-                MyRadioButton{content: "扫描目录";  checked: true}
-                MyRadioButton{content: "处理目录"; id: button2}
+                MyRadioButton{text_: "扫描目录";  checked: true}
+                MyRadioButton{text_: "处理目录"; id: button2}
             }
             MyTextInput{
                 id: col1TextInput

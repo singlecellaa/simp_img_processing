@@ -100,8 +100,8 @@ ApplicationWindow{
                 spacing: 10
                 Row{
                     spacing: 15
-                    MyRadioButton{id: origin_button; content: "保存到原目录"; checked: true}
-                    MyRadioButton{id: new_button;    content: "保存到新目录"}
+                    MyRadioButton{id: origin_button; text_: "保存到原目录"; checked: true}
+                    MyRadioButton{id: new_button;    text_: "保存到新目录"}
                     MyCheckBox{text_: "包含子目录"}
                     MyCheckBox{text_: "全部重新处理"}
                     MyCheckBox{text_: "自动检测新文件"; checked: false}

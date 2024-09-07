@@ -4,7 +4,7 @@ import QtQuick.Controls.Universal
 
 RadioButton {
     id: root
-    property string content
+    property string text_
     indicator: Rectangle {
         id: rect
         width: 12; height: width; radius: width/2
@@ -20,7 +20,7 @@ RadioButton {
         }
     }
     contentItem: Text{
-        text: root.content
+        text: root.text_
         anchors.left: rect.right
         anchors.leftMargin: 5
         renderType: Text.NativeRendering
