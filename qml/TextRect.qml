@@ -9,11 +9,10 @@ Rectangle{
     x: 7; y: -7
     width: text.width; height: text.height
     color: "#f2f2f0"
-    Text{
+    NativeText{
         id: text
         text: text_
         color: text_color_
         font{pointSize: pointSize_; weight: font_weight_}
-        renderType: Text.NativeRendering
     }
 }

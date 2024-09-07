@@ -36,13 +36,13 @@ ApplicationWindow{
             }
         }
     }
-    Rectangle{width: root.width; height: 1; color: "lightGrey"}
+    Rectangle{width: root.width; height: 1; color: "grey"}
     StackLayout{
         id: st
-        y: 10
         Row{
+            // column 1-1
             Column{
-                width: root.width / 3
+                width: root.width / 3; y: 10
                 ContentRect{
                     title: "去底色【 1 】"
                     text_color__: "#23c423"; font_weight__: Font.DemiBold; pointSize__: 11
@@ -113,14 +113,14 @@ ApplicationWindow{
                                         Row{
                                             spacing: 10
                                             NativeText{text: model.content}
-                                            MyTextInput{text_: model.value; width: 40}
+                                            MyTextInput{text_: model.value; width: 40; height: 20; color: "white"}
                                         }
                                     }
                                 }
                                 Row{
                                     spacing: 5
                                     NativeText{text: "彩色辐射范围[0.6]"; width: 120}
-                                    MyTextInput{text_: " 0.1"; width: 40}
+                                    MyTextInput{text_: " 0.1"; width: 40; height: 20; color: "white"}
                                     NativeText{text: "毫米"}
                                 }
                             }
@@ -159,31 +159,262 @@ ApplicationWindow{
                     }
                 }
             }
-            Rectangle{width: 1; height: root.height-menuBar.height; color: "lightGrey"}
+            Rectangle{width: 1; height: root.height-menuBar.height; color: "grey"}
+            // column 1-2
             Column{
-                width: root.width / 3
+                width: root.width / 3; y: 10
+                spacing: 15
                 ContentRect{
                     title: "自动对比度【 2 】"
+                    height: 90
+                    hori_padding_: 60
+                    pointSize__: 11; font_weight__: Font.Medium
+                    Column{
+                        y: 10
+                        NativeText{text: "和PS一样的功能，用于某些场景让文字清晰"; x: 20}
+                        MyCheckBox{text_: "自动对比度"; x: 16; height: 35}
+                        Row{
+                            x: 40; spacing: 60
+                            Repeater{
+                                model: ["阴影剪贴","高光剪贴"]
+                                Row{
+                                    spacing: 10
+                                    NativeText{text: modelData}
+                                    MyTextInput{text_: "0.1"; width: 30; color: "white"; height: 20}
+                                    NativeText{text: "%"}
+                                }
+                            }
+                        }
+                    }
                 }
                 ContentRect{
-                    title: "去除在黑色背景板上扫的图片的黑边"
+                    title: "去除在黑色背景板上扫的图片的黑边【 3 】"
+                    hori_padding_: 60
+                    pointSize__: 11; font_weight__: Font.Medium
+                    Column{
+                        width: parent.width; height: 75; y: 10
+                        spacing: 7
+                        MyCheckBox{text_: "去除黑色背景板"; x: 15}
+                        Space{height: 10}
+                        Repeater{
+                            model: ListModel{
+                                ListElement{content: "黑色阈值小于"; value: "128"; unit: "范围[0,254]"}
+                                ListElement{content: "检测宽度:"; value: "2.0"; unit: "毫米"}
+                                ListElement{content: "辐射范围([0,20]):"; value: "5"; unit: "像素"}
+                            }
+                            Row{
+                                x: 20; spacing: 10
+                                NativeText{text: model.content; width: 100}
+                                MyTextInput{text_: model.value; width: 40; height: 20; color: "white"}
+                                NativeText{text: model.unit}
+                            }
+                        }
+                        MyCheckBox{text_: "彩色像素也算黑底"; x: parent.width / 2 - 55}
+                    }
                 }
                 ContentRect{
                     title: "去黑边【 4 】"
+                    hori_padding_: 60
+                    pointSize__: 11; font_weight__: Font.Medium
+                    height: 300
+                    Column{
+                        id: black_edge_column
+                        y: 10
+                        spacing: 9
+                        MyCheckBox{text_: "去黑边"; x: 15}
+                        Repeater{
+                            model: ListModel{
+                                ListElement{content: "黑色阈值小于"; value: "128"; unit: "范围[0,254]"}
+                                ListElement{content: "辐射:";       value: "5";   unit: "像素"}
+                            }
+                            Row{
+                                x: 20
+                                spacing: 10
+                                NativeText{text: model.content; width: 100}
+                                MyTextInput{text_: model.value; width: 50; height: 20; color: "white"}
+                                NativeText{text: model.unit}
+                            }
+                        }
+                        Repeater{
+                            model: ListModel{
+                                ListElement{content: "黑边类型"; cur_idx: 1}
+                                ListElement{content: "文本位置"; cur_idx: 0}
+                            }
+                            Row{
+                                x: 20
+                                NativeText{text: model.content; width: 108}
+                                MyComboBox{
+                                    currentIndex: cur_idx
+                                    model: black_edge_column.blackEdgeModels[index]
+                                    width: 180
+                                }
+                            }   
+                        }
+                        property var blackEdgeModel: ["除文字以外的所有","比较大的黑边"]
+                        property var textPositionModel: ["自动判断","除4个边以外的区域"]
+                        property var blackEdgeModels: [blackEdgeModel, textPositionModel]
+                        NativeText{text: "黑边位置(%宽或高)"; x: 20}
+                        Row{
+                            x: 70
+                            spacing: 15
+                            Repeater{
+                                model: ["左","右","上","下"]
+                                Row{
+                                    spacing: 5
+                                    NativeText{text: modelData}
+                                    MyTextInput{text_: "10"; width: 30; height: 20; color: "white"}
+                                }
+                            }
+                        }
+                        Row{
+                            x: 20
+                            spacing: 10
+                            NativeText{text: "忽略死角的页码区域"}
+                            Space{width: 20}
+                            MyTextInput{text_: "0"; width: 30; height: 20; color: "white"}
+                            NativeText{text: "%宽或高"}
+                        }
+                        Repeater{
+                            model: ["忽略骑缝章(红色)","生成对比图片"]
+                            MyCheckBox{text_: modelData; x: 80}
+                        }
+                    }
                 }
-                NativeText{text: "中括号【】中的数字表示操作所执行的顺序，数字小的先执行"; color: "#b5792b"}
+                NativeText{text: "中括号【】中的数字表示操作所执行的顺序，数字小的先执行"; color: "#b5792b"; x: 20; font.pointSize: 10}
             }
-            Rectangle{width: 1; height: root.height - menuBar.height; color: "lightGrey"}
+            Rectangle{width: 1; height: root.height - menuBar.height; color: "grey"}
+            // column 1-3
             Column{
-                width: root.width / 3
+                spacing: 10
+                width: root.width / 3; y: 10
                 ContentRect{
                     title: "校正【 5 】"
+                    text_color__: "#23c423"; font_weight__: Font.DemiBold; pointSize__: 11
+                    hori_padding_: 40; border_color_: "#b5792b"
+                    height: 265
+                    Column{
+                        y: 10
+                        spacing: 5
+                        MyCheckBox{text_: "校正"; x: 20; height: 30}
+                        Row{
+                            x: 20
+                            NativeText{text: "校正方法"; width: 150}
+                            MyComboBox{
+                                model: ["校正方法1(推荐)","校正方法2","校正方法3","校正方法4(按直线)"]
+                                width: 130
+                            }
+                        }
+                        MyCheckBox{text_: "失败时自动尝试其他方法"; x: 175; height: 30}
+                        Row{
+                            x: 20
+                            NativeText{text: "支持旋转角度范围"; width: 150}
+                            MyComboBox{
+                                model: ["-5度到5度(推荐)","-15度到15度","-30度到30度"]
+                                width: 130
+                            }
+                        }
+                        Repeater{
+                            model: ListModel{
+                                ListElement{content: "旋转填充底色"; button1: "白色"; button2: "黑色"}
+                                ListElement{content: "哪种排版方向更多"; button1: "横向文字"; button2: "竖向文字"}
+                            }
+                            Row{
+                                x: 20
+                                NativeText{text: model.content; width: 145}
+                                MyRadioButton{text_: model.button1; width: 80}
+                                MyRadioButton{text_: model.button2}
+                            }
+                        }
+                        Row{
+                            x: 20
+                            NativeText{text: "校正后宽高: "; width: 145}
+                            MyCheckBox{text_: "保持原图宽高"}
+                        }
+                        Space{height: 5}
+                        Row{
+                            x: 20
+                            spacing: 20
+                            NativeText{text: "分栏"; width: 120}
+                            MyRadioButton{text_: "无或其他"}
+                            MyRadioButton{text_: "等分两栏"}
+                        }
+                    }
                 }
                 ContentRect{
                     title: "内容居中【 6 】"
+                    height: 145; hori_padding_: 40
+                    Column{
+                        y: 10
+                        x: 15
+                        spacing: 12
+                        MyCheckBox{text_: "内容居中"}
+                        Repeater{
+                            model: ListModel{
+                                ListElement{direction: "横"; content: "高"}
+                                ListElement{direction: "竖"; content: "宽"}
+                            }
+                            Row{
+                                x: 20
+                                MyCheckBox{text_: direction + "向居中"; width: 100}
+                                Row{
+                                    y: 8
+                                    NativeText{text: "有效像素大于"}
+                                    MyTextInput{text_: "2.0"; height: 20; width: 40; color: "white"}
+                                    NativeText{text: "  %" + content + "为内容[0.1,50]"}
+                                }
+                            }
+                        }
+                        Row{
+                            x: 25
+                            NativeText{text: "检测对象"; y: 5}
+                            MyRadioButton{text_: "所有"; width: 80}
+                            MyRadioButton{text_: "等分两栏"}
+                        }
+                    }
                 }
                 ContentRect{
                     title: "白色背景切白边【 7 】"
+                    height: 175; hori_padding_: 40
+                    Column{
+                        y: 10
+                        x: 15
+                        spacing: 15
+                        MyCheckBox{text_: "白色背景切白色边"}
+                        Row{
+                            NativeText{text: "有效像素大于"; width: 130}
+                            MyTextInput{text_: "2.0"; height: 20; color: "white"; width: 30}
+                            NativeText{text: "  %宽或高为内容[0.1,80]"}
+                        }
+                        Row{
+                            NativeText{text: "阈值: "; width: 130}
+                            MyComboBox{
+                                model: ["自动","固定值"]
+                                width: 100
+                            }
+                            NativeText{text: "     小于"}
+                            MyTextInput{text_: "128"; height: 20; width: 40; color: "white"}
+                            NativeText{text: "是内容"}
+                        }
+                        Row{
+                            NativeText{text: "保留边距的单位: "; width: 130}
+                            MyComboBox{
+                                model: ["像素","毫米"]
+                                width: 100
+                            }
+                        }
+                        Row{
+                            x: 50
+                            spacing: 15
+                            Repeater{
+                                model: ["左","右","上","下"]
+                                Row{
+                                    spacing: 5
+                                    NativeText{text: modelData}
+                                    MyTextInput{text_: "10"; width: 40; height: 20; color: "white"}
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }

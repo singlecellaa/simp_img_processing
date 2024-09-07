@@ -14,7 +14,7 @@ Rectangle{
     TextInput{
         id: textInput 
         anchors.fill: parent
-        text: text_
+        text: "  " + text_
         wrapMode: wrap_mode
     }
     Rectangle{
