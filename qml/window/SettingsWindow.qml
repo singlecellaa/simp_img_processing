@@ -419,39 +419,255 @@ ApplicationWindow{
             }
         }
         Row{
+            // column 2-1
             Column{
-                width: root.width / 3
+                width: root.width / 3; y: 18
+                spacing: 35
                 ContentRect{
-                    title: "根据背景色切4个边(选中的颜色的区域不切掉)【8】"
+                    title: "根据背景色切4个边(选中的颜色的区域不切掉)【 8 】"
+                    pointSize__: 11
+                    font_weight__: Font.Medium
+                    hori_padding_: 40
+                    height: 230
+                    Column{
+                        width: parent.width
+                        y: 20; x: 10
+                        spacing: 5
+                        MyCheckBox{text_: "根据背景色切4个边"}
+                        GridView{
+                            x: 20
+                            width: parent.width - 40
+                            height: 80
+                            cellHeight: 25; cellWidth: 80
+                            flow: GridView.FlowTopToBottom
+                            model: ["红","青","白","黄","蓝","黑","绿","紫"]
+                            delegate: MyCheckBox{
+                                text_: modelData
+                            }
+                        }
+                        Row{
+                            spacing: 10
+                            NativeText{text: "保留边距"; width: 130}
+                            MyTextInput{text_: "0.0"; width: 30; height: 20; color: "white"}
+                            MyComboBox{
+                                model: ["像素","毫米"]
+                            }
+                        }
+                        Repeater{
+                            model: ListModel{
+                                ListElement{content: "选中颜色像素"; quantity: "宽或高"; operation: "切掉[0.1,100]"}
+                                ListElement{content: "切边后面积"; quantity: "圆面积"; operation: "放弃处理"}
+                            }
+                            Row{
+                                spacing: 10
+                                NativeText{text: content + "小于"; width: 120}
+                                MyTextInput{text_: "50.0"; width: 30; height: 20; color: "white"}
+                                NativeText{text: "%" + quantity + operation}
+                            }
+                        }
+                        MyCheckBox{text_: "白色背景的图片跳过"; x: 20}
+                    }
                 }
                 ContentRect{
-                    title: "去装订孔(黑或白色的装订孔)【9】"
+                    title: "去装订孔(黑或白色的装订孔)【 9 】"
+                    pointSize__: 11
+                    font_weight__: Font.Medium
+                    hori_padding_: 40
+                    height: 355
+                    Column{
+                        y: 20
+                        spacing: 15
+                        MyCheckBox{text_: "去除装订孔(正确率较低，有可能破坏内容)"; x: 15}
+                        NativeText{text: "检测的范围(单位：%宽或高): "; x: 20}
+                        Row{
+                            x: 50
+                            spacing: 15
+                            Repeater{
+                                model: ["左","右","上","下"]
+                                Row{
+                                    spacing: 5
+                                    NativeText{text: modelData}
+                                    MyTextInput{text_: "10"; width: 40; color: "white"}
+                                }
+                            }
+                        }
+                        Repeater{
+                            model: ListModel{
+                                ListElement{content: "面积范围"; from: "2"; to: "100"; unit: "平方毫米"}
+                                ListElement{content: "装订孔阈值"; from: "0"; to: "128"; unit: "范围[0,255]"}
+                            }
+                            Row{
+                                x: 20
+                                spacing: 20
+                                NativeText{text: content; width: 100}
+                                MyTextInput{text_: from; width: 40; color: "white"}
+                                NativeText{text: "到"}
+                                MyTextInput{text_: to; width: 40; color: "white"}
+                                NativeText{text: unit}
+                            }
+                        }
+                        Row{
+                            x: 20
+                            spacing: 10
+                            NativeText{text: "填充颜色"; width: 110}
+                            MyComboBox{
+                                model: ["自动","白色"]
+                            }
+                            Space{width: 10}
+                            NativeText{text: "装订孔色差小于"}
+                            MyTextInput{text_: "25"; width: 40; color: "white"}
+                        }
+                        Repeater{
+                            model: ListModel{
+                                ListElement{content: "辐射半径"; value: "1"; unit: "毫米"}
+                                ListElement{content: "忽略四角的页码区域"; value: "10"; unit: "%宽或高"}
+                            }
+                            Row{
+                                x: 20; spacing: 10
+                                NativeText{text: model.content; width: 110}
+                                MyTextInput{text_: model.value; width: 40; height: 20; color: "white"}
+                                NativeText{text: model.unit}
+                            }
+                        }
+                        MyCheckBox{text_: "生成对比图片"; x: 100}
+                    }
                 }
             }
             Rectangle{width: 1; height: root.height-menuBar.height; color: "lightGrey"}
+            // column 2-2
             Column{
                 width: root.width / 3
+                y: 30
+                spacing: 40
                 ContentRect{
-                    title: "去污点(处理全图区域)【10】"
+                    title: "去污点(处理全图区域)【 10 】"
+                    Column{
+                        y: 20
+                        spacing: 10
+                        MyCheckBox{text_: "去污点(正确率较低，有可能破坏内容)"; x: 15; height: 25}
+                        Repeater{
+                            model: ListModel{
+                                ListElement{content: "污点阈值小于"; value: "160"; unit: "范围[0,254]"}
+                                ListElement{content: "污点面积小于:"; value: "2.0"; unit: "平方毫米"}
+                            }
+                            Row{
+                                x: 20; spacing: 10
+                                NativeText{text: model.content; width: 80}
+                                MyTextInput{text_: model.value; width: 50; color: "white"}
+                                NativeText{text: model.unit}
+                            }
+                        }
+                        MyCheckBox{text_: "生成对比图片"; x: 100}
+                    }
                 }
                 ContentRect{
-                    title: "去除红色印章【11】"
+                    title: "去除红色印章【 11 】"
+                    height: 170
+                    Column{
+                        y: 10
+                        spacing: 12
+                        x: 15
+                        MyCheckBox{text_: "去除红色印章(只适合白纸黑字文件)"}
+                        Row{
+                            x: 5
+                            NativeText{text: "去除类型"; width: 90}
+                            MyComboBox{
+                                model: ["印章","所有红色"]
+                            }
+                        }
+                        Row{
+                            spacing: 10
+                            x: 5
+                            NativeText{text: "印章大小:"; width: 80}
+                            NativeText{text: "大于"}
+                            MyTextInput{text_: "100"; width: 50; color: "white"}
+                        }
+                        Repeater{
+                            model: ListModel{
+                                ListElement{content: "擦除力度:"; value: 20; to: 60}
+                                ListElement{content: "强化文字:"; value: 10; to: 30}
+                            }
+                            Row{
+                                x: 5
+                                spacing: 10
+                                NativeText{text: content; width: 80}
+                                MySlider{id: slider2_2_2; value: model.value; handle_width_: 10; handle_height_: 20; to: model.to}
+                                NativeText{text: value}
+                            }
+                        }
+                    }
                 }
                 ContentRect{
                     title: "加强红色印章【9】"
+                    Column{
+                        y: 10
+                        x: 15
+                        spacing: 15
+                        MyCheckBox{text_: "加强红色印章(只适合白纸黑字文件)"; height: 20}
+                        Row{
+                            x: 5
+                            NativeText{text: "加强类型"; width: 90}
+                            MyComboBox{
+                                model: ["印章","所有红色"]
+                            }
+                        }
+                        Row{
+                            spacing: 10
+                            x: 5
+                            NativeText{text: "印章大小:"; width: 80}
+                            NativeText{text: "大于"}
+                            MyTextInput{text_: "100"; width: 50; color: "white"}
+                            NativeText{text: "平方毫米"}
+                        }
+                        Row{
+                            x: 5
+                            NativeText{text: "强化值"; width: 80}
+                            MySlider{id: slider2_2_3; value: 30; handle_width_: 10; handle_height_: 20}
+                            NativeText{text: slider2_2_3.value}
+                        }
+                    }
                 }
             }
             Rectangle{width: 1; height: root.height-menuBar.height; color: "lightGrey"}
+            // column 2-3
             Column{
+                y: 30
+                spacing: 40
                 width: root.width / 3
                 ContentRect{
-                    title: "删除空白页【12】"
+                    title: "删除空白页【 12 】"
+                    height: 140
+                    Column{
+                        y: 20
+                        spacing: 6
+                        MyCheckBox{x: 15; text_: "删除空白页"}
+                        Row{
+                            x: 12
+                            Repeater{
+                                model: ["按阈值","按文字"]
+                                MyRadioButton{text_: modelData; width: 70}
+                            }
+                        }
+                        Repeater{
+                            model: ListModel{
+                                ListElement{content: "内容面积小于"; value: "1.0"; operation: "%表示白页"}
+                                ListElement{content: "阈值小于:"; value: "128"; operation: "表示内容"}
+                            }
+                            Row{
+                                x: 40; spacing: 10
+                                NativeText{text: model.content; width: 80}
+                                MyTextInput{text_: model.value; width: 50; color: "white"}
+                                NativeText{text: model.operation}
+                            }
+                        }
+                    }
                 }
                 ContentRect{
-                    title: "修改背景色【13】"
+                    title: "修改背景色【 13 】"
+
                 }
                 ContentRect{
-                    title: "按文字方向旋正【14】"
+                    title: "按文字方向旋正【 14 】"
                 }
             }
         }
