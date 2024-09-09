@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import ".."
+import QtQuick.Dialogs
 
 ApplicationWindow{
     title: "批量操作设置"
@@ -631,7 +632,7 @@ ApplicationWindow{
             Rectangle{width: 1; height: root.height-menuBar.height; color: "lightGrey"}
             // column 2-3
             Column{
-                y: 30
+                y: 25
                 spacing: 40
                 width: root.width / 3
                 ContentRect{
@@ -664,7 +665,42 @@ ApplicationWindow{
                 }
                 ContentRect{
                     title: "修改背景色【 13 】"
-
+                    height: 140
+                    Column{
+                        y: 10; x: 15
+                        spacing: 20
+                        MyCheckBox{text_: "修改背景色(只适合白色背景图片)"; height: 20}
+                        Row{
+                            x: 5; spacing: 10
+                            NativeText{text: "选择背景色: "}
+                            Rectangle{
+                                id: colorRect
+                                width: 20; height: width;
+                                color: "lightGreen"
+                                MouseArea{anchors.fill: parent; onClicked: {colorDialog.open()}}
+                            }
+                            MyColorDialog{
+                                id: colorDialog 
+                                onAccepted: {
+                                    colorRect.color = color
+                                    rgb_textInput.text_ = red_ + "," + green_ + "," + blue_
+                                }
+                            }
+                            Space{width: 15}
+                            NativeText{text: "RGB"}
+                            MyTextInput{id: rgb_textInput; text_: ""; width: 70; height: 20}
+                        }
+                        Row{
+                            x: 5
+                            spacing: 15
+                            NativeText{text: "相片和插图: "}
+                            MyComboBox{
+                                width: 150
+                                model: ["都换底色","仅相片不更换底色","相片、插图都不更换底色"]
+                                currentIndex: 1
+                            }
+                        }
+                    }
                 }
                 ContentRect{
                     title: "按文字方向旋正【 14 】"
