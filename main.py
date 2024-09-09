@@ -9,11 +9,9 @@ from pprint import pprint
 
 from FileSystemModel import FileSystemModel
 
-# from PySide6.QtQuickControls2 import QQuickStyle
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
-    # QQuickStyle.setStyle("Universal")
     
     fileSystemModel = FileSystemModel()
     # fileSystemModel.print_model_structure()
@@ -21,10 +19,8 @@ if __name__ == "__main__":
     engine = QQmlApplicationEngine()
     
     engine.rootContext().setContextProperty("fileSystemModel",fileSystemModel)
-    # engine.addImportPath(':/qt-project.org/imports/QtQuick/Dialogs/quickimpl/+Universal')
 
     engine.load(Path(__file__).parent / "qml/window/Main.qml")
-    # pprint(engine.importPathList())
     
     # engine.load(Path(__file__).parent / "Test.qml")
     

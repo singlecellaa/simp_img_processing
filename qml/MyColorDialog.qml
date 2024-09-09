@@ -1,14 +1,10 @@
-//MyColorDialog.qml
 import QtQuick
 import QtQuick.Controls.Universal
 
-// import QtQuick.Dialogs
 import "qrc:/qt-project.org/imports/QtQuick/Dialogs/quickimpl/qml/+Universal" as UniversalDialog
 
-// ColorDialog{
 UniversalDialog.ColorDialog{
     id: root
-    // options: ColorDialog.DontUseNativeDialog
     property int red_: 255
     property int green_: 255
     property int blue_: 255
