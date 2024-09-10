@@ -54,12 +54,7 @@ ApplicationWindow{
         }
     }
     // menu line
-    Rectangle{
-        id: line
-        anchors.top: menuBar.bottom; anchors.topMargin: 1
-        width: parent.width; height: 1
-        color: "grey"
-    }
+    Rectangle{anchors.top: menuBar.bottom; anchors.topMargin: 1; width: parent.width; height: 1; color: "grey"}
     //MAIN ROW
     Row{
         y: 3
@@ -80,6 +75,14 @@ ApplicationWindow{
                 text_: directory_listView.model.get(button2.checked).file_path // GRAND !!!
                 width: parent.width - 20; height: 20
                 anchors.horizontalCenter: parent.horizontalCenter
+                onText_Changed: {
+                    console.log("path input")
+                    selectPath(text_)
+                }
+                signal selectPath(path: string)
+                Component.onCompleted: {
+                    selectPath.connect(imageFinder.find_images) // find_images is a function of class instance imageFinder
+                }
             }
             Row{
                 spacing: 10
@@ -93,67 +96,71 @@ ApplicationWindow{
                 anchors.horizontalCenter: parent.horizontalCenter; anchors.horizontalCenterOffset: -2
                 border{width: 1; color: "grey"} 
                 clip: true
-                TreeView {
-                    id: treeView
-                    width: parent.width + 20; height: parent.height
-                    x: 10; y: 10
-                    model: fileSystemModel
-                    rootIndex: fileSystemModel.root_index
-                    property int currentIndex: -1
+                // TreeView {
+                //     id: treeView
+                //     width: parent.width + 20; height: parent.height
+                //     x: 10; y: 10
+                //     model: fileSystemModel
+                //     rootIndex: fileSystemModel.root_index
+                //     property int currentIndex: -1
 
-                    delegate: Row{
-                        visible: model.column == 0 
-                        width: treeView.width; height: 30
-                        spacing: 5
-                        Space{width: 10 * model.depth}
-                        Rectangle{
-                            width: 8; height: width; radius: 2; y: 4
-                            border{width: 1; color: model.isDir ? "grey" : "transparent"}
-                            // "+" and "-"
-                            Icon{
-                                id: file_indicator
-                                visible: model.isDir
-                                icon_: treeView.isExpanded(index) ? "minus_icon.png" : "plus_icon.png"
-                                imagePath: root.imagePath
-                                anchors.centerIn: parent
-                                width: parent.width - 2
-                            }
-                            MouseArea{
-                                anchors.fill: parent; 
-                                onClicked: {
-                                    treeView.toggleExpanded(index)
-                                }
-                            }
-                        }
-                        Rectangle{
-                            width: 50; height: filename_text.height
-                            Row{
-                                spacing: 10
-                                Icon{icon_: model.isDir ? "file_icon.png" : "image_icon.png"; imagePath: root.imagePath; width: 15}
-                                Rectangle{
-                                    width: filename_text.width; height: filename_text.height
-                                    NativeText{id: filename_text; text: model.fileName; color: treeView.currentIndex === index ? "white" : "black"}
-                                    color: treeView.currentIndex === index ? "#3882f2" : "white"
-                                }
-                            }
-                            MouseArea{
-                                anchors.fill: parent; 
-                                onClicked: {
-                                    treeView.currentIndex = index
-                                    display_img.source = imagePath + model.fileName
-                                }
-                            }
-                        }
+                //     delegate: Row{
+                //         visible: model.column == 0 
+                //         width: treeView.width; height: 30
+                //         spacing: 5
+                //         Space{width: 10 * model.depth}
+                //         Rectangle{
+                //             width: 8; height: width; radius: 2; y: 4
+                //             border{width: 1; color: model.isDir ? "grey" : "transparent"}
+                //             // "+" and "-"
+                //             Icon{
+                //                 id: file_indicator
+                //                 visible: model.isDir
+                //                 icon_: treeView.isExpanded(index) ? "minus_icon.png" : "plus_icon.png"
+                //                 imagePath: root.imagePath
+                //                 anchors.centerIn: parent
+                //                 width: parent.width - 2
+                //             }
+                //             MouseArea{
+                //                 anchors.fill: parent; 
+                //                 onClicked: {
+                //                     treeView.toggleExpanded(index)
+                //                 }
+                //             }
+                //         }
+                //         Rectangle{
+                //             width: 50; height: filename_text.height
+                //             Row{
+                //                 spacing: 10
+                //                 Icon{icon_: model.isDir ? "file_icon.png" : "image_icon.png"; imagePath: root.imagePath; width: 15}
+                //                 Rectangle{
+                //                     width: filename_text.width; height: filename_text.height
+                //                     NativeText{id: filename_text; text: model.fileName; color: treeView.currentIndex === index ? "white" : "black"}
+                //                     color: treeView.currentIndex === index ? "#3882f2" : "white"
+                //                 }
+                //             }
+                //             MouseArea{
+                //                 anchors.fill: parent; 
+                //                 onClicked: {
+                //                     treeView.currentIndex = index
+                //                     display_img.source = imagePath + model.fileName
+                //                 }
+                //             }
+                //         }
+                //     }
+                // }
+                ListView{
+                    width: parent.width; height: 200
+                    model: imageFinder.image_files
+                    delegate: Rectangle{
+                        width: 100; height: 25
+                        NativeText{anchors.verticalCenter: parent.verticalCenter; text: modelData}
                     }
                 }
-                
             }
         }
 
-        Rectangle{
-            width: 0.5; height: bgdImg.height
-            color: "grey"
-        }
+        Rectangle{width: 0.5; height: bgdImg.height; color: "grey"}
         //VIEW LAYOUT 2 
         Rectangle{
             id: rect2
