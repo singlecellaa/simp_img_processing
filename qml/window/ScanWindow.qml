@@ -172,13 +172,15 @@ ApplicationWindow{
                     x: 10; y: 10
                     model: imageFinder.image_files
                     delegate: Rectangle{
+                        property int index_: index
                         width: filePath_text.width; height: 25
                         Rectangle{anchors.fill: parent; color: imgPath_listView.currentIndex == index ? "lightGrey" : "transparent"}
                         NativeText{id: filePath_text; anchors.verticalCenter: parent.verticalCenter; text: modelData}
                         MouseLightGrey{
                             anchors.fill: parent; 
                             signal getPath(index: int)
-                            onClicked: {getPath(index); imgPath_listView.currentIndex = index}
+                            onClicked: {getPath(index)}
+                            onGetPath: {imgPath_listView.currentIndex = index_}
                             Component.onCompleted: {
                                 getPath.connect(imageFinder.get_image)
                             }
