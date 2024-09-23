@@ -6,15 +6,13 @@ from pprint import pprint
 
 class ImageFinder(QObject):
     imagesFound = Signal() 
+    imageGot = Signal()
     
     def __init__(self):
         super().__init__()
         self._image_files = []
+        self._image_file = ""
         
-    @Property(list, notify=imagesFound)
-    def image_files(self):
-        return self._image_files
-    
     @Slot(str)
     def find_images(self,path):
         extensions = [str(ext, "utf-8") for ext in QImageReader.supportedImageFormats()]
@@ -24,4 +22,16 @@ class ImageFinder(QObject):
                 if file.lower().endswith(tuple(extensions)):
                     self._image_files.append(os.path.join(root,file))
         self.imagesFound.emit()
+    @Property(list, notify=imagesFound)
+    def image_files(self):
+        return self._image_files
+        
+    @Slot(str)  
+    def get_image(self,path):
+        path = path.replace('\\', '/')
+        self._image_file = "file:///" + path
+        self.imageGot.emit()
+    @Property(str,notify=imageGot)
+    def image_file(self):
+        return self._image_file
         

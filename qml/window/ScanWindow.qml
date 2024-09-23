@@ -75,10 +75,7 @@ ApplicationWindow{
                 text_: directory_listView.model.get(button2.checked).file_path // GRAND !!!
                 width: parent.width - 20; height: 20
                 anchors.horizontalCenter: parent.horizontalCenter
-                onText_Changed: {
-                    console.log("path input")
-                    selectPath(text_)
-                }
+                onText_Changed: {selectPath(text_)}
                 signal selectPath(path: string)
                 Component.onCompleted: {
                     selectPath.connect(imageFinder.find_images) // find_images is a function of class instance imageFinder
@@ -151,16 +148,45 @@ ApplicationWindow{
                 // }
                 ListView{
                     width: parent.width; height: 200
+                    x: 10; y: 10
                     model: imageFinder.image_files
                     delegate: Rectangle{
-                        width: 100; height: 25
-                        NativeText{anchors.verticalCenter: parent.verticalCenter; text: modelData}
+                        width: filePath_text.width; height: 25
+                        NativeText{id: filePath_text; anchors.verticalCenter: parent.verticalCenter; text: modelData}
+                        MouseLightGrey{
+                            anchors.fill: parent; 
+                            signal getPath(path: string)
+                            onClicked: {getPath(modelData)}
+                            Component.onCompleted: {
+                                getPath.connect(imageFinder.get_image)
+                            }
+                        }
+                    }
+                }
+                Rectangle{width: 1; height: parent.height; anchors.right: parent.right; color: "grey"}
+            }
+        }
+
+        Rectangle{
+            id: line1_2 // between col1 and col2
+            width: 0.5; height: bgdImg.height; color: "grey"
+            MouseArea{
+                id: dragArea
+                width: 4; height: parent.height
+                cursorShape: Qt.SplitHCursor
+                drag.target: line1_2
+                drag.axis: Drag.XAxis
+                drag.smoothed: false
+                drag.minimumX: 230
+                onPositionChanged: {
+                    let relativePos = mapToItem(null, mouseX, mouseY);
+                    let newWidth = relativePos.x
+                    if( newWidth >= 230){
+                        col1.width = newWidth
                     }
                 }
             }
         }
-
-        Rectangle{width: 0.5; height: bgdImg.height; color: "grey"}
         //VIEW LAYOUT 2 
         Rectangle{
             id: rect2
@@ -174,7 +200,7 @@ ApplicationWindow{
                     id: display_img
                     anchors.centerIn: parent
                     anchors.verticalCenterOffset: - 80; anchors.horizontalCenterOffset: - 100
-                    source: ""
+                    source: imageFinder.image_file
                 }
             }
             
