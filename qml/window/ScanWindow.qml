@@ -24,7 +24,7 @@ ApplicationWindow{
         height: 35
         
         MyButton{ icon__: "up_icon"; text_: "上页"}
-        MyButton{ icon__: "down_icon"; text_: "下页"}
+        MyButton{icon__: "down_icon"; text_: "下页"}
 
         NativeText{text: "扫描未开始"; color: "#b5792b"}
         NativeText{text: "图片显示： 扫描"; color: "#b5792b"}
@@ -84,8 +84,28 @@ ApplicationWindow{
             Row{
                 spacing: 10
                 x: 10
-                Button{width: height + 10; height: 25; Icon{icon_: "down_triangle_icon.png"; imagePath: "../../resources/"; anchors.centerIn: parent}}
-                Button{width: height + 10; height: 25; Icon{icon_: "up_triangle_icon.png"; imagePath: "../../resources/"; anchors.centerIn: parent}}
+                Button{
+                    width: height + 10; height: 25; Icon{icon_: "down_triangle_icon.png"; imagePath: "../../resources/"; anchors.centerIn: parent}
+                    onClicked: {
+                        if (imgPath_listView.currentIndex<imgPath_listView.count-1){
+                            imgPath_listView.currentIndex++
+                        }
+                    }
+                    Component.onCompleted: {
+                        onClicked.connect(imageFinder.next_image)
+                    }
+                }
+                Button{
+                    width: height + 10; height: 25; Icon{icon_: "up_triangle_icon.png"; imagePath: "../../resources/"; anchors.centerIn: parent}
+                    onClicked: {
+                        if (imgPath_listView.currentIndex>0){
+                            imgPath_listView.currentIndex--
+                        }
+                    }
+                    Component.onCompleted: {
+                        onClicked.connect(imageFinder.prev_image)
+                    }
+                }
                 Button{width: button3text.width + 10; height: 25; NativeText{id: button3text; text: "打开所在的文件夹"; anchors.centerIn: parent}}
             }
             Rectangle{
@@ -147,16 +167,18 @@ ApplicationWindow{
                 //     }
                 // }
                 ListView{
-                    width: parent.width; height: 200
+                    id: imgPath_listView
+                    width: parent.width; height: parent.height
                     x: 10; y: 10
                     model: imageFinder.image_files
                     delegate: Rectangle{
                         width: filePath_text.width; height: 25
+                        Rectangle{anchors.fill: parent; color: imgPath_listView.currentIndex == index ? "lightGrey" : "transparent"}
                         NativeText{id: filePath_text; anchors.verticalCenter: parent.verticalCenter; text: modelData}
                         MouseLightGrey{
                             anchors.fill: parent; 
-                            signal getPath(path: string)
-                            onClicked: {getPath(modelData)}
+                            signal getPath(index: int)
+                            onClicked: {getPath(index); imgPath_listView.currentIndex = index}
                             Component.onCompleted: {
                                 getPath.connect(imageFinder.get_image)
                             }
@@ -205,10 +227,7 @@ ApplicationWindow{
             }
             
         }
-        Rectangle{
-            width: 0.5; height: bgdImg.height
-            color: "grey"
-        }
+        Rectangle{width: 0.5; height: bgdImg.height;color: "grey"}
         
         //SETTING LAYOUT COLUMN 3
         StackLayout{
